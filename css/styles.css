@@ -328,3 +328,6 @@ main figure img:not([src$=".svg"]) { cursor: zoom-in; }
 .hero .txt { text-align: center; }
 .hero .question { margin-inline: auto; }
 .hero .logo { display: flex; flex-direction: column; align-items: center; }
+
+/* Answer cards hold one sentence each, centred in the arch. */
+.recap a { display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 30px 18px 14px; font: 500 1.2rem/1.35 var(--display); }
