@@ -4,210 +4,275 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Name Travels</title>
-<meta name="description" content="A single-page website about how the name Dar Yema, a Maghrebi restaurant in Doha, is written and described for different readers.">
-<meta name="theme-color" content="#1f4e9c">
+<meta name="description" content="A guided tour of how Dar Yema, a Maghrebi restaurant in Doha, builds “home” and “the Maghreb” through its name, its room, its menu and its Fridays.">
+<meta name="theme-color" content="#fdfcf9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<script src="js/main.js" defer></script>
 </head>
 <body>
 
-<div class="bar lab">
-  <div class="wrap">
-    <span>Dar Yema · Doha Oasis, Printemps Doha</span>
-    <span class="draft">Draft · dashed boxes are my notes to self</span>
+<nav class="trail" aria-label="Tour stops"><ol><li><a href="#door"><b>1</b><span>Door</span></a></li><li><a href="#story"><b>2</b><span>Story</span></a></li><li><a href="#room"><b>3</b><span>Room</span></a></li><li><a href="#name"><b>4</b><span>Name</span></a></li><li><a href="#map"><b>5</b><span>Map</span></a></li><li><a href="#table"><b>6</b><span>Table</span></a></li><li><a href="#friday"><b>7</b><span>Friday</span></a></li><li><a href="#answer"><b>★</b><span>Answer</span></a></li></ol><button type="button" id="sound" aria-pressed="false" hidden><span aria-hidden="true">♪</span> <span class="state">Music off</span></button><div class="progress" aria-hidden="true"><i id="bar"></i></div></nav>
+
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+  <div class="card">
+    <p class="ar mark" lang="ar" dir="rtl">دار يمّى</p>
+    <h2 id="welcome-title">Before you walk in</h2>
+    <p>The music you are about to hear is what was playing at Dar Yema: <strong>North African classical music</strong>. I recorded this short clip during my visit on October 19, and it repeats as you explore.</p>
+    <div class="btns">
+      <button type="button" class="next" id="enter-sound">Enter with music</button>
+      <button type="button" class="back" id="enter-quiet">Enter quietly</button>
+    </div>
+    <p class="small">You can turn it off or on at any time, top right.</p>
   </div>
 </div>
-
-<header class="hero tile-bg">
-  <div class="wrap">
-    <div class="arch">
-      <img src="photos/P1.jpg" alt="Night view of the Dar Yema entrance with a lit sign showing the name in Arabic calligraphy above the Latin words DAR YEMA RESTAURANT.">
-    </div>
-    <div class="txt">
-      <div class="name-ar ar" lang="ar">دار يما</div>
-      <h1>The Name Travels</h1>
-      <p class="sub">One restaurant, five ways of writing it down.</p>
-      <span class="pc lab">V1 Obs 1 · P1, the sign at the door</span>
-    </div>
-  </div>
-</header>
-<div class="band" aria-hidden="true"></div>
+<dialog id="viewer" aria-label="Larger photo"><form method="dialog"><button class="back">Close</button></form><img alt=""><p></p></dialog>
+<audio id="music" src="audio/dar-yema.m4a" loop preload="auto"></audio>
 
 <main>
 
-<section id="door">
+<section class="hero stop tile-bg" id="start">
   <div class="wrap">
-    <div class="head"><span class="star"><b>01</b></span><h2>The name, twice. Then on the wall.</h2></div>
-    <div class="pair">
-      <figure>
-        <div class="signpanel tile-bg"><span class="ar" lang="ar">دار يما</span><span class="lat">DAR YEMA</span></div>
-        <figcaption><span class="lab">V1 Obs 1 · P1</span>Sign: Arabic above, Latin below</figcaption>
-      </figure>
-      <figure>
-        <div class="niche"><img src="photos/P10.jpg" alt="A large framed blue and white tile panel on a pale wall." loading="lazy"></div>
-        <figcaption><span class="lab">V1 Obs 9 · P10</span>Wall tile: the same Arabic spelling</figcaption>
-      </figure>
-    </div>
-    <div class="todo mt"><b>NOTE TO SELF</b><span>Drop in my walk-in clip here, from the sign to the first room. And find a real source for “yema” meaning “mom” in darja, so I'm not just trusting my own ear.</span></div>
-  </div>
-</section>
-
-<section id="readers">
-  <div class="wrap">
-    <div class="head"><span class="star"><b>02</b></span><h2>Who is reading the name?</h2></div>
-    <p class="line">Swipe through. Same restaurant, five readers.</p>
-  </div>
-  <div class="car" id="car" tabindex="0" aria-label="Five ways Dar Yema is written and described">
-    <article class="card">
-      <span class="who lab">Sign and tile · P1, P10</span>
-      <span class="big" lang="ar">دار يما</span>
-      <span class="lat">DAR YEMA</span>
-      <p class="what">A name. No cuisine, no country.</p>
-    </article>
-    <article class="card">
-      <span class="who lab">Michelin, Arabic · O4</span>
-      <span class="big" lang="ar">دار يِمَّى</span>
-      <span class="stamp">vowels added · new last letter</span>
-      <p class="what">“You never left home.”</p>
-    </article>
-    <article class="card">
-      <span class="who lab">Michelin, English · O3, O6</span>
-      <span class="lat">Dar Yema</span>
-      <span class="stamp">Category: Moroccan</span>
-      <p class="what">The text says Maghrebian and lists Algerian boureks.</p>
-    </article>
-    <article class="card">
-      <span class="who lab">Printemps release · O1, O2</span>
-      <span class="lat">Dar Yema</span>
-      <span class="stamp">fine dining</span>
-      <p class="what">Family-style home cooking, “rooted in ancestral heritage”.</p>
-    </article>
-    <article class="card">
-      <span class="who lab">Visitor reviews · O5</span>
-      <span class="lat">Dar Yema</span>
-      <span class="stamp">“home quality food”</span>
-      <p class="what">“The most original Moroccan food I tasted since years.”</p>
-    </article>
-    <article class="card">
-      <span class="lab">Note to self</span>
-      <p class="what" style="margin-top:0;color:var(--ink);font-style:normal;font-size:1.05rem">Add a card for how Dar Yema writes itself. Copy the exact menu names from my Nov 13 photos, then check their Instagram and website.</p>
-    </article>
-  </div>
-  <div class="nav">
-    <button type="button" id="prev" aria-label="Previous reader"><span>←</span></button>
-    <button type="button" id="next" aria-label="Next reader"><span>→</span></button>
-  </div>
-</section>
-
-<section id="labels">
-  <div class="wrap">
-    <div class="head"><span class="star"><b>03</b></span><h2>Many words in, one country out.</h2></div>
-    <div class="funnel" role="img" aria-label="Three Maghrebian descriptions in Michelin's text all end up under one listing category, Moroccan">
-      <div class="src">
-        <div class="chip"><span class="lab">Text · O3</span><strong>“North African Maghrebian”</strong></div>
-        <div class="chip"><span class="lab">Text · O3</span><strong>A focus on Morocco</strong></div>
-        <div class="chip"><span class="lab">Text · O6</span><strong>“Algerian boureks”</strong></div>
+    <div class="doorway">
+      <div class="arch">
+        <img src="photos/P1.jpg" alt="Night view of the Dar Yema entrance with a lit sign showing the name in Arabic calligraphy above the English words DAR YEMA RESTAURANT.">
+        <span class="leaf left" aria-hidden="true"></span><span class="leaf right" aria-hidden="true"></span>
       </div>
-      <svg viewBox="0 0 80 170" aria-hidden="true" preserveAspectRatio="none">
-        <path d="M2 28 C 46 28, 36 85, 78 85"/><path d="M2 85 L 78 85"/><path d="M2 142 C 46 142, 36 85, 78 85"/>
-      </svg>
-      <div class="out tile-bg"><span class="lab">Listing category · O3</span><strong>Moroccan</strong></div>
+      <p class="herocap">My photo, October 19</p>
     </div>
-    <div class="todo mt"><b>NOTE TO SELF</b><span>Put the menu photos here. Does the menu itself say Moroccan, or does it name the country each dish comes from? This decides whether the flattening is Michelin's or the restaurant's own.</span></div>
+    <div class="txt">
+      <figure class="logo"><img src="photos/restaurant/logo.svg" alt="Dar Yema restaurant logo: the name in black Arabic calligraphy above the words DAR YEMA RESTAURANT."><figcaption>Logo: daryemarestaurant.com</figcaption></figure>
+      <h1>The Name Travels</h1>
+      <p class="question">A Doha restaurant says <em>home</em>. Who gets to decide what that means, and which <em>Maghreb</em> it is?</p>
+      <a class="next gold" href="#door">Walk in <span aria-hidden="true">→</span></a>
+      <p class="how">7 short stops · Dar Yema, Doha Oasis, Printemps Doha</p>
+      <p class="creditline">Created for 76-324 Language and Place, Carnegie Mellon University in Qatar, Fall 2026.<br>A student project, not the restaurant’s website.</p>
+    </div>
   </div>
 </section>
 
-<section id="display">
+<section class="stop" id="door">
   <div class="wrap">
-    <div class="head"><span class="star"><b>04</b></span><h2>Home, lit to be looked at.</h2></div>
-    <div class="mosaic">
-      <figure><div class="niche"><img src="photos/P12.jpg" alt="A mannequin in a striped traditional garment and headscarf beside an open book on a stand." loading="lazy"></div><figcaption><span class="lab">V1 Obs 11–12 · P12</span>Mannequin in traditional dress</figcaption></figure>
-      <figure><div class="niche"><img src="photos/P13.jpg" alt="An illustrated book open on a stand in front of a blue slipcase." loading="lazy"></div><figcaption><span class="lab">P13</span>Open book on a stand. Nobody touched it.</figcaption></figure>
-      <figure><div class="niche"><img src="photos/P16.jpg" alt="White built-in shelves with arched niches holding jewelry and ceramics." loading="lazy"></div><figcaption><span class="lab">P16</span>Jewelry on lit shelves</figcaption></figure>
-      <figure><div class="niche"><img src="photos/P11.jpg" alt="A wall of black and white framed photographs beside a second mannequin." loading="lazy"></div><figcaption><span class="lab">P11</span>Photograph wall</figcaption></figure>
-      <figure><div class="niche"><img src="photos/P15.jpg" alt="Shelves with blue and white plates and small objects." loading="lazy"></div><figcaption><span class="lab">P15</span>Plates on shelves</figcaption></figure>
-      <figure><div class="niche"><img src="photos/P21.jpg" alt="A gold-framed painting of a figure in white on a stand." loading="lazy"></div><figcaption><span class="lab">P21</span>Framed painting, lit alone</figcaption></figure>
-    </div>
-    <div class="todo mt"><b>NOTE TO SELF</b><span>Add the slow pan along the shelves and the book stand. Check the clip first for staff or diners in frame.</span></div>
-  </div>
-</section>
-
-<section id="table">
-  <div class="wrap">
-    <div class="head"><span class="star"><b>05</b></span><h2>Gold-rimmed plates. A tea ritual.</h2></div>
-    <div class="trio">
-      <figure><div class="tileframe"><img src="photos/P6.jpg" alt="Gold-rimmed plates with flatbread and honey on a marble table." loading="lazy"></div><figcaption><span class="lab">V1 Obs 6 · P6</span>Flatbread, honey</figcaption></figure>
-      <figure><div class="tileframe"><img src="photos/P7.jpg" alt="Soup in a gold-rimmed bowl with pastries behind." loading="lazy"></div><figcaption><span class="lab">P7</span>Soup, pastries</figcaption></figure>
-      <figure><div class="tileframe"><img src="photos/P8.jpg" alt="A silver tray with a teapot and a glass of mint tea." loading="lazy"></div><figcaption><span class="lab">V1 Obs 7 · P8</span>Mint tea, poured as ritual</figcaption></figure>
-    </div>
-    <div class="todo mt"><b>NOTE TO SELF</b><span>Write up what I saw at the table. Who gets the tea ritual explained, in which language, and do the families pour for themselves? That tells me if it's a script or a habit.</span></div>
-  </div>
-</section>
-
-<section id="friday">
-  <div class="wrap">
-    <div class="head"><span class="star"><b>06</b></span><h2>After prayer, the families.</h2></div>
-    <div class="friday">
-      <div class="big-stat">
-        <span class="num">Families</span>
-        <p class="lab">V2 Obs 1, 3 · Friday, right after prayer · no photos</p>
-        <p>Home may be something people do here, not only something shown.</p>
+    <header class="head"><p class="kicker">I</p><h2>What does the door tell you?</h2><p class="lead">A name, twice: Arabic calligraphy above, English below. No cuisine and no country.</p></header>
+    <div class="door-grid">
+      <figure><div class="niche"><img src="photos/P1.jpg" alt="The lit entrance sign of Dar Yema at night."></div><figcaption><span class="lab">My photo · Oct 19 · P1</span>The sign at the entrance</figcaption></figure>
+      <div class="reading tile-bg">
+        <p class="word"><span class="ar" lang="ar" dir="rtl">دار</span><small>dar · house</small></p>
+        <p class="word"><span class="ar" lang="ar" dir="rtl">يمّى</span><small>yema · mom</small></p>
+        <p class="mine">In the darja I speak, <em>yema</em> means “mom”. So I read “house of mom”, and the place said home before I sat down.</p>
       </div>
-      <div class="todo"><b>NOTE TO SELF</b><span>Add my table count and who sat where from the Nov 13 map. Note which languages I heard. Then visit one cheaper Maghrebi place to see what home looks like when nobody is staging it.</span></div>
+      <figure><div class="niche"><img src="photos/P10.jpg" alt="A framed blue and white tile panel on a pale wall."></div><figcaption><span class="lab">My photo · P10</span>The name again, on a wall tile</figcaption></figure>
     </div>
+    <div class="foot"><p class="says"><b>So far</b>The restaurant’s name already suggests home, to a reader who knows the word.</p><div class="btns"><a class="back" href="#start">Back</a><a class="next" href="#story">Next: who else says home? <span aria-hidden="true">→</span></a></div></div>
   </div>
 </section>
 
-<section id="finding">
-  <div class="wrap claim">
-    <div class="head"><span class="star"><b>07</b></span></div>
-    <h2>Dar Yema <em>stages</em> home.</h2>
-    <div class="cc">
-      <div class="yes">
-        <h3>The evidence shows</h3>
-        <ul>
-          <li>The name is written differently for each reader (P1, P10, O4)</li>
-          <li>The cuisine is filed under one country (O3, O6)</li>
-          <li>Heritage objects are lit to be seen (P12, P13, P16)</li>
-        </ul>
+<section class="stop alt" id="story">
+  <div class="wrap">
+    <header class="head"><p class="kicker">II</p><h2>Who tells the story of home?</h2><p class="lead">Two institutions describe the place before you arrive.</p></header>
+    <div class="quotes">
+      <blockquote><p>“a traditional, family-style home-cooking cuisine”</p><p class="also">…and a “fine dining restaurant rooted in ancestral heritage”</p><footer>Printemps Doha press release, 2024 · the store that hosts the restaurant</footer></blockquote>
+      <figure class="theirs"><div class="niche"><img src="photos/restaurant/g-room.jpg" alt="A bright white dining room with carved arches, sheer curtains, plants and set tables."></div><figcaption>The room as the restaurant shows it<span class="credit">Photo: Dar Yema Restaurant on Google Maps, July 2026</span></figcaption></figure>
+      <blockquote><p lang="ar" dir="rtl" class="ar-q">تشعر وكأنك لم تغادر بيتك قط</p><p class="also">“you feel as if you never left home”</p><footer>Michelin Guide, Arabic page · my translation</footer></blockquote>
+    </div>
+    <p class="idea"><span class="lab">A course idea that helps</span>Sharon Zukin argues that consumption spaces “fabricate an aura of authenticity” with a <strong>back story</strong>: a social narrative about the tradition a product comes from (2008, p. 736).</p>
+    <div class="foot"><p class="says"><b>So far</b>Home is also a back story, told in the same breath as fine dining.</p><div class="btns"><a class="back" href="#door">Back</a><a class="next" href="#room">Next: what makes it believable? <span aria-hidden="true">→</span></a></div></div>
+  </div>
+</section>
+
+<section class="stop long" id="room">
+  <div class="wrap">
+    <header class="head"><p class="kicker">III</p><h2>What makes the story believable?</h2><p class="lead">Inside, the story gets props. They looked arranged to be looked at.</p></header>
+    <div class="trio big">
+      <figure><div class="niche"><img src="photos/P12.jpg" alt="A mannequin in a striped traditional garment and headscarf beside an open book on a stand."></div><figcaption><span class="lab">My photo · P12</span><strong>A mannequin</strong> in traditional dress</figcaption></figure>
+      <figure><div class="niche"><img src="photos/P13.jpg" alt="An open book on a stand with a hand-shaped hamsa slipcase."></div><figcaption><span class="lab">My photo · P13</span><strong>An open book</strong> in a hamsa slipcase. I saw no one touch it.</figcaption></figure>
+      <figure><div class="niche"><img src="photos/P16.jpg" alt="White built-in shelves with arched niches holding jewelry, ceramics and a framed board of Arabic writing."></div><figcaption><span class="lab">My photo · P16</span><strong>Jewelry and a Quranic board</strong> on built-in shelves</figcaption></figure>
+    </div>
+    <p class="level">And around the room</p>
+    <div class="gallery">
+      <figure class="shot"><img src="photos/P5.jpg" alt="A white dining room with carved arches and a lit ceiling."><figcaption>Carved arches<span class="credit">My photo, Oct 19 · P5</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P3.jpg" alt="A tall metal stand ringed with rose petals in the middle of the dining room."><figcaption>A centrepiece with rose petals<span class="credit">My photo, Oct 19 · P3</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P22.jpg" alt="Red rose petals on white tiles beside a pierced metal lantern."><figcaption>Petals and pierced metal<span class="credit">My photo, Oct 19 · P22</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P23.jpg" alt="Tall lit lattice arches behind a low table and cushions."><figcaption>Lit lattice arches<span class="credit">My photo, Oct 19 · P23</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P18.jpg" alt="A golden pointed niche with a small stone fountain."><figcaption>A golden niche<span class="credit">My photo, Oct 19 · P18</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P14.jpg" alt="A dark carved wooden door in a white hallway."><figcaption>A carved door<span class="credit">My photo, Oct 19 · P14</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P9.jpg" alt="A large framed tile panel showing a peacock, in a white arcade."><figcaption>A peacock tile panel<span class="credit">My photo, Oct 19 · P9</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P11.jpg" alt="A wall of black and white framed photographs beside a mannequin."><figcaption>A photograph wall<span class="credit">My photo, Oct 19 · P11</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P15.jpg" alt="Dim shelves holding plates and small objects."><figcaption>Plates on shelves<span class="credit">My photo, Oct 19 · P15</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P2.jpg" alt="A tea set on a round table beside a lattice screen."><figcaption>A tea table, set out<span class="credit">My photo, Oct 19 · P2</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P19.jpg" alt="A lounge corner with low seats, a tray table and patterned floor tiles."><figcaption>A lounge corner<span class="credit">My photo, Oct 19 · P19</span></figcaption></figure>
+      <figure class="shot"><img src="photos/P21.jpg" alt="A gold-framed painting of a woman in a white veil, lit on a stand."><figcaption>A painting, lit alone<span class="credit">My photo, Oct 19 · P21</span></figcaption></figure>
+    </div>
+    <p class="also">I also noted the sound of water and soft traditional music.</p>
+    <div class="foot"><p class="says"><b>So far</b>The objects show a tradition without anyone having to use it. This is <strong>staging</strong>.</p><div class="btns"><a class="back" href="#story">Back</a><a class="next" href="#name">Next: follow the name <span aria-hidden="true">→</span></a></div></div>
+  </div>
+</section>
+
+<section class="stop name-stop tile-bg" id="name">
+  <div class="wrap">
+    <header class="head"><p class="kicker">IV</p><h2>Is it always the same name?</h2><p class="lead">No Arabic needed. Read right to left: <span class="ar" lang="ar" dir="rtl">دار</span> <em>dar</em>, house, then <span class="ar" lang="ar" dir="rtl">يمّى</span> <em>yemma</em>, mom. Tap a spelling to see what goes missing.</p></header>
+    <div class="speller" data-switch>
+      <div class="choices" role="group" aria-label="Where the name is written">
+        <button type="button" aria-pressed="true" data-show="n1">The sign</button>
+        <button type="button" aria-pressed="false" data-show="n2">Menu: platters</button>
+        <button type="button" aria-pressed="false" data-show="n3">Menu: royal menu</button>
+        <button type="button" aria-pressed="false" data-show="n4">Michelin in Arabic</button>
       </div>
-      <div class="no">
-        <h3>Not yet</h3>
-        <ul>
-          <li>Who it is staged for</li>
-          <li>Whether diners take it up</li>
-        </ul>
+      <div class="stage" aria-live="polite">
+        <div class="panel" id="n1">
+          <div class="wordcard"><p class="giant"><span class="ar" lang="ar" dir="rtl">دار يمّى</span></p><span class="lab">My photo P1 · also the menu’s cream pastilla</span></div>
+          <div class="lesson">
+            <ol class="tiles" dir="rtl" aria-label="The letters of yemma, read from right to left"><li><span class="ar glyph" lang="ar">ي</span><b>y</b><small>first letter</small></li><li><span class="ar glyph" lang="ar">مّ</span><b>mm</b><small>held m</small></li><li><span class="ar glyph" lang="ar">ى</span><b>a</b><small>ending</small></li></ol>
+            <ul class="marks"><li class="has"><span aria-hidden="true">✓</span><div><b>Doubling mark (shadda ـّ):</b> shown. Hold the m.</div></li><li class="miss"><span aria-hidden="true">✕</span><div><b>Short vowels:</b> not written. You guess them.</div></li></ul>
+            <p class="why"><b>Why it matters</b>The small mark over the m says <em>yem-ma</em>, not <em>ye-ma</em>. The first vowel is still left to you.</p>
+          </div>
+        </div>
+        <div class="panel" id="n2">
+          <div class="wordcard"><p class="giant"><span class="ar" lang="ar" dir="rtl">دار يمى</span></p><span class="lab">Online food menu: salad and bourek platters</span></div>
+          <div class="lesson">
+            <ol class="tiles" dir="rtl" aria-label="The letters of yemma, read from right to left"><li><span class="ar glyph" lang="ar">ي</span><b>y</b><small>first letter</small></li><li><span class="ar glyph" lang="ar">م</span><b>m</b><small>single?</small></li><li><span class="ar glyph" lang="ar">ى</span><b>a</b><small>ending</small></li></ol>
+            <ul class="marks"><li class="miss"><span aria-hidden="true">✕</span><div><b>Doubling mark (shadda ـّ):</b> missing.</div></li><li class="miss"><span aria-hidden="true">✕</span><div><b>Short vowels:</b> not written. You guess them.</div></li></ul>
+            <p class="why"><b>Why it matters</b>Someone who knows the word still hears “mom”. A newcomer may say one m and guess the wrong vowels.</p>
+          </div>
+        </div>
+        <div class="panel" id="n3">
+          <div class="wordcard"><p class="giant"><span class="ar" lang="ar" dir="rtl">دار يما</span></p><span class="lab">Online food menu: royal menu for two</span></div>
+          <div class="lesson">
+            <ol class="tiles" dir="rtl" aria-label="The letters of yemma, read from right to left"><li><span class="ar glyph" lang="ar">ي</span><b>y</b><small>first letter</small></li><li><span class="ar glyph" lang="ar">م</span><b>m</b><small>single?</small></li><li><span class="ar glyph" lang="ar">ا</span><b>a</b><small>new letter</small></li></ol>
+            <ul class="marks"><li class="miss"><span aria-hidden="true">✕</span><div><b>Doubling mark (shadda ـّ):</b> missing.</div></li><li class="miss"><span aria-hidden="true">✕</span><div><b>Short vowels:</b> not written. You guess them.</div></li></ul>
+            <p class="why"><b>Why it matters</b>The tall ا and the curved ى both end in “a” here. The sound stays, but the written name looks different.</p>
+          </div>
+        </div>
+        <div class="panel" id="n4">
+          <div class="wordcard"><p class="giant"><span class="ar" lang="ar" dir="rtl">دار يِمَّى</span></p><span class="lab">Michelin Guide, Arabic page</span></div>
+          <div class="lesson">
+            <ol class="tiles" dir="rtl" aria-label="The letters of yemma, read from right to left"><li><span class="ar glyph" lang="ar">يِ</span><b>yi</b><small>line below: i</small></li><li><span class="ar glyph" lang="ar">مَّ</span><b>mma</b><small>held m + a</small></li><li><span class="ar glyph" lang="ar">ى</span><b>a</b><small>ending</small></li></ol>
+            <ul class="marks"><li class="has"><span aria-hidden="true">✓</span><div><b>Doubling mark (shadda ـّ):</b> shown. Hold the m.</div></li><li class="has"><span aria-hidden="true">✓</span><div><b>Short vowels:</b> written above and below.</div></li></ul>
+            <p class="why"><b>Why it matters</b>Almost nothing is left to guess. Even a reader who never heard the word can say <em>yim-ma</em>.</p>
+          </div>
+        </div>
       </div>
     </div>
+    <div class="foot"><p class="says"><b>So far</b>The restaurant itself writes the name three ways, and its English sign uses one m. Hearing “mom” depends on already knowing the word.</p><div class="btns"><a class="back" href="#room">Back</a><a class="next" href="#map">Next: which Maghreb? <span aria-hidden="true">→</span></a></div></div>
+  </div>
+</section>
 
+<section class="stop long" id="map">
+  <div class="wrap">
+    <header class="head"><p class="kicker">V</p><h2>Which Maghreb is on offer?</h2><p class="lead">The answer changes with who is speaking. Tap the four speakers.</p></header>
+    <div class="atlasbox" data-switch data-view="v1">
+      <div class="choices" role="group" aria-label="Who is describing the cuisine">
+        <button type="button" aria-pressed="true" data-show="v1">Michelin’s label</button>
+        <button type="button" aria-pressed="false" data-show="v2">Press release</button>
+        <button type="button" aria-pressed="false" data-show="v3">Food menu</button>
+        <button type="button" aria-pressed="false" data-show="v4">Drinks menu</button>
+      </div>
+      <div class="mapgrid">
+        <svg id="maghreb" viewBox="-12 -8 1044 540" role="img" aria-label="Simplified map of Morocco, Algeria and Tunisia">
+<path class="land ma" d="M0 496 L40 475 L60 461 L112 413 L136 365 L128 312 L148 264 L180 230 L216 211 L248 192 L272 134 L284 106 L308 101 L324 130 L364 132 L402 127 L432 140 L448 158 L452 206 L476 264 L404 283 L372 336 L324 374 L280 398 L200 442 L173 496 Z"/>
+<path class="land dz" d="M173 496 L200 442 L280 398 L324 374 L372 336 L404 283 L476 264 L452 206 L448 158 L432 140 L472 115 L496 108 L524 96 L568 72 L616 67 L644 58 L676 53 L724 60 L752 55 L796 53 L832 50 L864 50 L856 77 L852 130 L850 158 L820 197 L844 230 L884 283 L900 370 L916 432 L916 528 L173 528 Z"/>
+<path class="land tn" d="M900 370 L884 283 L844 230 L820 197 L850 158 L852 130 L856 77 L864 50 L912 31 L928 38 L934 53 L944 60 L962 46 L964 55 L944 77 L940 96 L948 110 L964 132 L948 158 L924 182 L924 199 L956 202 L980 233 L980 264 L932 302 L928 350 Z"/>
+<text class="country" x="144" y="365">MOROCCO</text><text class="country" x="536" y="394">ALGERIA</text><text class="country" x="988" y="317" text-anchor="end">TUNISIA</text>
+<g class="badge"><circle cx="312" cy="245" r="46"/><text x="312" y="262" text-anchor="middle">6</text></g>
+<g class="drinks">
+<path class="atlas" d="M160 346 L240 317 L320 274 L400 230 L520 192 L640 163 L760 144"/>
+<text class="atlas-t" x="600" y="226">L’Atlas</text>
+<g class="city"><circle cx="200" cy="306" r="10"/><text x="192" y="286" text-anchor="middle">Marrakech</text></g>
+<g class="city"><circle cx="468" cy="150" r="10"/><text x="472" y="188" text-anchor="middle">Tlemcen</text></g>
+<g class="city"><circle cx="779" cy="121" r="10"/><text x="773" y="159" text-anchor="middle">Timgad</text></g>
+<g class="city"><circle cx="933" cy="55" r="10"/><text x="915" y="49" text-anchor="end">Carthage · Sidi Bou Saïd</text></g>
+</g>
+</svg>
+        <div class="stage" aria-live="polite">
+          <div class="panel" id="v1"><h3>One country</h3><p>Cuisine: <b>“Moroccan”</b>. Yet its own review says “North African Maghrebian cuisine” with a focus on Morocco, and names “Algerian boureks”.</p></div>
+          <div class="panel" id="v2"><h3>Three countries</h3><p>“inspired by <b>Moroccan, Tunisian and Algerian</b> refinement”.</p></div>
+          <div class="panel" id="v3"><h3>Morocco is named</h3><p><b>Six dish names</b> say “Moroccan”, such as Moroccan Salad and Moroccan Rfissa. None says Algerian or Tunisian. Bourek is sold without a country.</p></div>
+          <div class="panel" id="v4"><h3>The drinks travel</h3><p>Mocktails are named <b>Marrakech</b>, <b>Tlemcen</b>, <b>Timgad</b>, <b>Carthage</b>, <b>Sidi Bou Saïd</b> and <b>L’Atlas</b>, the mountains the region shares.</p></div>
+        </div>
+      </div>
+      <div class="gallery speaker" data-for="v1"><figure class="shot"><img src="photos/restaurant/briouates.jpg" alt="A basket of fried pastries with salad."><figcaption>Boureks: Michelin calls them Algerian. The online menu says only “Beef Bourek”.<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/berber-tajine.jpg" alt="A tajine of mixed vegetables in tomato sauce."><figcaption>A tajine, listed on the site as “berber tajine”<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/lamb-tajine.jpg" alt="Lamb tajine topped with prunes and almonds."><figcaption>Lamb tajine<span class="credit">Photo: Dar Yema website</span></figcaption></figure></div>
+      <div class="gallery speaker" data-for="v2"><figure class="shot"><img src="photos/restaurant/pastilla.jpg" alt="A round pastilla dusted with sugar in a star pattern."><figcaption>“Dar Yema chicken pastilla”<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/fish-tajine.jpg" alt="Fish balls in tomato sauce with olives and herbs."><figcaption>“Fish ball tajine with tomato”<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/lamb-tajine.jpg" alt="Lamb tajine topped with prunes and almonds."><figcaption>“Lamb tajine with prunes and apricots”<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/couscous.jpg" alt="A bowl of couscous with carrots and chickpeas."><figcaption>Couscous (the release names a beef one)<span class="credit">Photo: Dar Yema website</span></figcaption></figure></div>
+      <div class="gallery speaker" data-for="v3"><figure class="shot"><img src="photos/restaurant/salad.jpg" alt="Several small bowls of salads on a marble table."><figcaption>Salad assortment<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/beef-tanjia.jpg" alt="A clay pot beside a flame and a plate of beef."><figcaption>On the menu: “Traditional Beef Tanjia Marrakchia”, named for Marrakech<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/briouates.jpg" alt="A basket of fried pastries with salad."><figcaption>On the menu: “Beef Bourek”, no country<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/lamb-shoulder.jpg" alt="Roast lamb shoulder on a bed of rice."><figcaption>Lamb shoulder méchoui, no country in the name<span class="credit">Photo: Dar Yema website</span></figcaption></figure></div>
+      <div class="gallery speaker" data-for="v4"><figure class="shot"><img src="photos/restaurant/tlemcen.jpg" alt="A yellow mocktail with mint and apple."><figcaption>Tlemcen, a city in Algeria<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/carthage.jpg" alt="A red mocktail over ice."><figcaption>Carthage, in Tunisia<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/sidi-bou-said.jpg" alt="A green mocktail with an apple slice."><figcaption>Sidi Bou Saïd, in Tunisia<span class="credit">Photo: Dar Yema website</span></figcaption></figure></div>
+    </div>
+    <div class="foot"><p class="says"><b>So far</b>The label narrows to Morocco. The restaurant does that in its dish names, then widens again in its drinks.</p><div class="btns"><a class="back" href="#name">Back</a><a class="next" href="#table">Next: what happens at the table? <span aria-hidden="true">→</span></a></div></div>
+  </div>
+</section>
+
+<section class="stop alt long" id="table">
+  <div class="wrap">
+    <header class="head"><p class="kicker">VI</p><h2>Is home only something to look at?</h2><p class="lead">The tea pushed back. It was poured as a ritual, and “it matched how tea is served at home.”</p></header>
+    <div class="plates">
+      <figure><div class="tileframe"><img src="photos/P4.jpg" alt="A place setting with a gold-edged plate, cutlery and a glass on marble."></div><figcaption>The table before the food<span class="credit">My photo, Oct 19 · P4</span></figcaption></figure>
+      <figure><div class="tileframe"><img src="photos/P8.jpg" alt="A silver tray with a teapot and a glass of mint tea."></div><figcaption><strong>My tea.</strong> The menu calls it “Dar Yema Atay”.<span class="credit">My photo, Oct 19 · P8</span></figcaption></figure>
+      <figure><div class="tileframe"><img src="photos/restaurant/g-tea.jpg" alt="A hand pours tea from a silver teapot held high into a glass."></div><figcaption><strong>Their tea,</strong> poured from a height<span class="credit">Photo: Dar Yema Restaurant on Google Maps, Nov 2026</span></figcaption></figure>
+      <figure><div class="tileframe"><img src="photos/P6.jpg" alt="Gold-rimmed plates with flatbread and honey on a marble table."></div><figcaption>Flatbread and honey<span class="credit">My photo, Oct 19 · P6</span></figcaption></figure>
+      <figure><div class="tileframe"><img src="photos/P7.jpg" alt="Soup in a gold-rimmed bowl with pastries behind."></div><figcaption><strong>My soup</strong> and pastries<span class="credit">My photo, Oct 19 · P7</span></figcaption></figure>
+      <figure><div class="tileframe"><img src="photos/restaurant/g-soup.jpg" alt="Soup in an ornate gold-rimmed bowl on a marble table."></div><figcaption><strong>Their soup,</strong> styled<span class="credit">Photo: Dar Yema Restaurant on Google Maps, June 2026</span></figcaption></figure>
+    </div>
+    <p class="idea"><span class="lab">A second idea</span>Tim Cresswell: “Space becomes a place when it is used and lived” (2009, p. 2). A ritual is something people <strong>do</strong>.</p>
+    <div class="foot"><p class="says"><b>So far</b>But if staff pour it as part of the service, the ritual is a prop that moves. My notes can’t settle which.</p><div class="btns"><a class="back" href="#map">Back</a><a class="next" href="#friday">Next: one Friday <span aria-hidden="true">→</span></a></div></div>
+  </div>
+</section>
+
+<section class="stop friday long" id="friday">
+  <div class="wrap">
+    <header class="head"><p class="kicker">VII</p><h2>What did Friday add?</h2><p class="lead">October 30. We arrived right after Friday prayer.</p></header>
+    <div class="two">
+      <div class="saw">
+        <span class="lab">What I saw</span>
+        <p class="big">The other diners were families.</p>
+        <p>Only a few tables were taken. I mostly watched, took no notes during the meal and no photos.</p>
+      </div>
+      <div class="menu-card">
+        <span class="lab">What the menu sells</span>
+        <p class="ar-q" lang="ar" dir="rtl">كسكسي يوم الجمعة</p>
+        <p class="dish">Dar Yema Friday Couscous Lunch</p>
+        <p class="price">85 QR</p>
+        <div class="pairshot"><figure class="shot"><img src="photos/restaurant/couscous.jpg" alt="A bowl of couscous with carrots and chickpeas."><figcaption>Couscous<span class="credit">Photo: Dar Yema website</span></figcaption></figure><figure class="shot"><img src="photos/restaurant/cream-pastilla.jpg" alt="A stacked cream pastilla on an ornate plate."><figcaption>Cream pastilla<span class="credit">Photo: Dar Yema website</span></figcaption></figure></div>
+        <p class="small">Both are listed on the Friday menu.</p>
+        <span class="lab">Online menu, checked Nov 30</span>
+      </div>
+    </div>
+    <div class="foot"><p class="says"><b>So far</b>Friday couscous is a home tradition. Here it is also an item you can order. Home can be lived and sold at once.</p><div class="btns"><a class="back" href="#table">Back</a><a class="next" href="#answer">Next: my answer <span aria-hidden="true">→</span></a></div></div>
+  </div>
+</section>
+
+<section class="stop answer" id="answer">
+  <div class="wrap">
+    <p class="kicker">My answer, for now</p>
+    <h2>Dar Yema’s “home” is a story you can <em>read</em>, <em>see</em> and <em>order</em>.</h2>
+    <p class="finding">It is mostly staged, through descriptions, objects and menu names. The tea and the Friday families suggest it may also be lived.</p>
+    <ol class="recap">
+      <li><a href="#door"><b>Read</b>The name and the back story say home.</a></li>
+      <li><a href="#room"><b>See</b>Heritage objects make it visible.</a></li>
+      <li><a href="#map"><b>Order</b>Dishes lean Moroccan; drinks tour the Maghreb.</a></li>
+      <li><a href="#friday"><b>But</b>Families after prayer are one sign of real use.</a></li>
+    </ol>
+    <div class="limits">
+      <h3>Where my evidence stops</h3>
+      <p>I made two visits. I cannot say who the staging is for, whether the families see these objects as home, or how common that Friday scene is. The online sources show how the place is described, not how diners experience it.</p>
+    </div>
     <details>
-      <summary>EVIDENCE LOG AND SOURCES</summary>
-      <ol>
-        <li><span class="tag">V1</span>My first visit: observations Obs 1–12, photos P1–P24.</li>
-        <li><span class="tag">V2</span>My second visit, Friday after prayer. Notes only.</li>
-        <li><span class="tag">O1, O2</span><a href="https://doha.printemps.com/news/a-new-culinary-experience-awaits-as-printemps-dohas-dar-yema-restaurant-unveils-new-menu/">Printemps Doha press release</a></li>
-        <li><span class="tag">O3, O6</span><a href="https://guide.michelin.com/en/doha-region/doha_2433318/restaurant/dar-yema">Michelin Guide, English</a></li>
-        <li><span class="tag">O4</span><a href="https://guide.michelin.com/ae-az/ar/doha-region/doha_2433318/restaurant/dar-yema">Michelin Guide, Arabic</a></li>
-        <li><span class="tag">O5</span><a href="https://wanderlog.com/place/details/9736622">Visitor reviews, Wanderlog</a></li>
-        <li><span class="tag">Zukin</span>Zukin, S. (2008). Consuming authenticity. <em>Cultural Studies, 22</em>(5), pp. 736, 745. (Note to self: check this against my reading copy.)</li>
-        <li><span class="tag">Cresswell</span>Note to self: add the full citation.</li>
-      </ol>
+      <summary>Evidence and sources</summary>
+      <ul>
+        <li>My visits: October 19, 2026 (observations, photos P1–P24 and the background sound, from my own video) and October 30, 2026 (observations only).</li>
+        <li><a href="https://doha.printemps.com/news/a-new-culinary-experience-awaits-as-printemps-dohas-dar-yema-restaurant-unveils-new-menu/">Printemps Doha, press release, February 26, 2024</a></li>
+        <li><a href="https://guide.michelin.com/en/doha-region/doha_2433318/restaurant/dar-yema">Michelin Guide, English</a> and <a href="https://guide.michelin.com/ae-az/ar/doha-region/doha_2433318/restaurant/dar-yema">Arabic</a></li>
+        <li>Dar Yema online <a href="https://daryemarestaurant.com/menu_category/magrabian-menu/">food menu</a> and <a href="https://daryemarestaurant.com/menu_category/beverages/">beverages menu</a>, accessed November 30, 2026</li>
+        <li>Restaurant photos belong to their owners: <a href="https://daryemarestaurant.com/gallery/">Dar Yema website gallery and logo</a> and photos posted by Dar Yema Restaurant on <a href="https://www.google.com/maps/search/Dar+Yema+Restaurant+Doha+Oasis">Google Maps</a>, accessed November 30, 2026.</li>
+        <li>Cresswell, T. (2009). Place. In R. Kitchin &amp; N. Thrift (Eds.), <em>International encyclopedia of human geography</em> (Vol. 8, pp. 169–177). Elsevier.</li>
+        <li>Zukin, S. (2008). Consuming authenticity: From outposts of difference to means of exclusion. <em>Cultural Studies, 22</em>(5), 724–748.</li>
+      </ul>
     </details>
+    <div class="btns"><a class="back" href="#friday">Back</a><a class="next" href="#start">Start again <span aria-hidden="true">↺</span></a></div>
+    <p class="creditline">Created for 76-324 Language and Place, Carnegie Mellon University in Qatar, Fall 2026.<br>Rym Ameuri · Photos marked “My photo” and the sound recording are mine; restaurant photos and logo are credited where shown · My photos are brightened slightly · Map is simplified</p>
   </div>
 </section>
 
 </main>
 
-<div class="band" aria-hidden="true" style="margin-top:56px"></div>
-<footer class="tile-bg" style="margin-top:0">
-  <div class="wrap">
-    <p class="credit">Created for 76-324 Language and Place, Carnegie Mellon University in Qatar, Fall 2026.</p>
-    <p class="lab">Rym Ameuri · Draft for the Nov 24 workshop · Photographs are my own</p>
-  </div>
-</footer>
-
-<script src="js/main.js" defer></script>
 </body>
 </html>
