@@ -323,3 +323,8 @@ main figure img:not([src$=".svg"]) { cursor: zoom-in; }
 }
 
 @media (min-width: 861px) { .long .trio.big .niche { max-height: max(320px, calc(100svh - 390px)); } }
+
+/* Opening: logo, title and button share one centre line. */
+.hero .txt { text-align: center; }
+.hero .question { margin-inline: auto; }
+.hero .logo { display: flex; flex-direction: column; align-items: center; }
