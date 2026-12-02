@@ -1,6 +1,6 @@
 # The Name Travels
 
-A guided, single-page website asking how **Dar Yema** (دار يمّى), a Maghrebi restaurant at Doha Oasis, Printemps Doha, builds “home” and “the Maghreb” through its name, its room, its menus and its Fridays.
+A guided, single-page website asking how **Dar Yema** (دار يمّى), a Maghrebi restaurant at Doha Oasis, Printemps Doha, uses its name, its labels, its room and its Fridays to sell “home” and “the Maghreb”, and who that home is for.
 
 76-324 Language and Place.
 

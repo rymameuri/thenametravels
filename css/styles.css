@@ -331,3 +331,28 @@ main figure img:not([src$=".svg"]) { cursor: zoom-in; }
 
 /* Answer cards hold one sentence each, centred in the arch. */
 .recap a { display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 30px 18px 14px; font: 500 1.2rem/1.35 var(--display); }
+
+/* Prices, sorting and the range of homes. */
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 860px; margin: 0 auto; }
+.prices div { text-align: center; border-top: 1px solid var(--gold); padding-top: 10px; }
+.prices b { display: block; font: 600 3.2rem/1.1 var(--display); color: var(--gold-deep); }
+.prices span { font: italic 500 1.1rem/1.3 var(--display); }
+.sort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 980px; margin: 0 auto; }
+.sort div { border-top: 1px solid var(--gold); padding-top: 10px; text-align: center; }
+.sort h3 { font-size: 1.4rem; margin-bottom: 4px; }
+.sort p { font-size: 0.98rem; color: var(--soft); }
+.range { max-width: 900px; margin: 26px auto 0; text-align: center; }
+.range .level { margin: 0 0 12px; }
+.range ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.range ol::before { content: ""; position: absolute; left: 6%; right: 6%; top: 9px; height: 1px; background: var(--gold); }
+.range li { position: relative; padding-top: 28px; font-size: 0.98rem; }
+.range li::before { content: ""; position: absolute; left: 50%; top: 2px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--paper); border: 1px solid var(--gold); }
+.range li.here::before { background: var(--gold-deep); border-color: var(--gold-deep); }
+.range li.here b { color: var(--gold-deep); }
+.range li b { display: block; font: 600 1.1rem/1.25 var(--display); }
+.range li span { color: var(--soft); font-size: 0.9rem; }
+@media (max-width: 860px) {
+  .prices, .sort { grid-template-columns: 1fr; }
+  .range ol { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  .range ol::before { display: none; }
+}
